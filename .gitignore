@@ -1,0 +1,31 @@
+# Archivos de revisión local; no se publican con GitHub Pages.
+/screenshots/landing-preview-*.png
+/screenshots/landing-publicada-*.png
+/docs/privado/
+/.playwright-cli/
+
+# Configuración y secretos locales.
+.env
+.env.*
+!.env.example
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Migración del CRM con su estructura interna: se guarda en local.
+/supabase/migrations/20261211_sergiogp_crm_multicanal.sql
+
+# Material que se guarda solo en el ordenador (docs/privado/CASOS_OCULTOS.md).
+/caso-exito-*.html
+/casos-ocultos.json
+/case-studies.css
+/case-video.css
+/case-video.js
+/video/
+/img/case-thumb-*
+/img/project-*.svg
+/img/project-chatbot.png
+/img/project-email.png
+/img/project-social.png
+/docs/IMAGENES_CASOS.md
+/scripts/render_case_videos.py

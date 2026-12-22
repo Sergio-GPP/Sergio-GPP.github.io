@@ -1,0 +1,4 @@
+# GitHub Pages no publica lo que está en esta lista: es documentación y utilidades de trabajo.
+exclude:
+  - docs/
+  - scripts/
