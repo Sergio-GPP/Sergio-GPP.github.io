@@ -1,5 +1,8 @@
 // Shared portfolio data (ES + EN) — v2
 window.PORTFOLIO_DATA = {
+  // Sección «Proyectos» de la portada: con false no se ve ni ella ni sus enlaces (menú y cabecera).
+  // Para volver a mostrarla: true y node scripts/render_static_home.js
+  showProjects: false,
   meta: {
     name: "Sergio Guillén Pampliega",
     handle: "sergiogp.com",

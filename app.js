@@ -32,8 +32,10 @@
     return node;
   }
 
-  const NAV_IDS = ['home', 'about', 'services', 'projects', 'contact'];
-  const SECTION_IDS = ['home', 'about', 'services', 'projects', 'journey', 'faq', 'contact'];
+  const SHOW_PROJECTS = window.PORTFOLIO_DATA.showProjects;
+  const isShown = id => id !== 'projects' || SHOW_PROJECTS;
+  const NAV_IDS = ['home', 'about', 'services', 'projects', 'contact'].filter(isShown);
+  const SECTION_IDS = ['home', 'about', 'services', 'projects', 'journey', 'faq', 'contact'].filter(isShown);
 
   function renderNav() {
     const nav = $('#nav-links');
@@ -168,6 +170,9 @@
   }
 
   function renderProjects() {
+    $('#projects').hidden = !SHOW_PROJECTS;
+    $('.system-link').hidden = !SHOW_PROJECTS;
+    if (!SHOW_PROJECTS) return;
     $('#projects-kicker').textContent = t().projects.kicker;
     $('#projects-title').textContent = t().projects.title;
     $('#projects-note').textContent = t().projects.note;

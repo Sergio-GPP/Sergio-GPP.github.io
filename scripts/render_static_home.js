@@ -10,13 +10,14 @@ const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'data.js'), 'utf8'), sandbox);
 const data = sandbox.window.PORTFOLIO_DATA;
 const es = data.es;
+const isShown = id => id !== 'projects' || data.showProjects;
 const e = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
 
 const fragments = {
-  'nav-links': ['home', 'about', 'services', 'projects'].map(id => `<a href="#${id}" data-nav="${id}">${e(es.nav[id])}</a>`).join(''),
-  'mobile-nav': ['home', 'about', 'services', 'projects', 'contact'].map(id => `<a href="#${id}" data-nav="${id}">${e(es.nav[id])}</a>`).join(''),
+  'nav-links': ['home', 'about', 'services', 'projects'].filter(isShown).map(id => `<a href="#${id}" data-nav="${id}">${e(es.nav[id])}</a>`).join(''),
+  'mobile-nav': ['home', 'about', 'services', 'projects', 'contact'].filter(isShown).map(id => `<a href="#${id}" data-nav="${id}">${e(es.nav[id])}</a>`).join(''),
   'about-kicker': e(es.about.kicker),
   'about-title': e(es.about.title),
   'about-body': es.about.body.map(p => `<p>${e(p)}</p>`).join(''),
@@ -59,8 +60,18 @@ const fragments = {
   ].map(([label, value, href]) => `<a href="${e(href)}" target="${href.startsWith('http') ? '_blank' : '_self'}" rel="noopener"><div><div class="label">${e(label)}</div><div class="val">${e(value)}</div></div><span class="arr">↗</span></a>`).join(''),
 };
 
+// With showProjects: false the section stays in the page source, empty and hidden.
+if (!data.showProjects) {
+  for (const name of Object.keys(fragments)) if (name.startsWith('projects-')) fragments[name] = '';
+}
+
 let html = fs.readFileSync(htmlPath, 'utf8');
 const original = html;
+for (const tag of ['<section id="projects"', '<a class="system-link"']) {
+  if (!html.includes(tag)) throw new Error(`Missing element: ${tag}`);
+  html = html.replace(`${tag} hidden`, tag);
+  if (!data.showProjects) html = html.replace(tag, `${tag} hidden`);
+}
 for (const [name, fragment] of Object.entries(fragments)) {
   const start = `<!-- STATIC:${name}:START -->`;
   const end = `<!-- STATIC:${name}:END -->`;
